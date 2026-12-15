@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<meta name="description" content="Point your camera at any text and hear it read aloud. Image-to-speech for everyone, in English and Indian languages.">
+<title>AccentVoice — Hear any text, from any image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#studio">Skip to the reader</a>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AccentVoice home"><span class="brand-mark" aria-hidden="true">〰</span><span>accent<span class="brand-light">voice</span></span></a>
+    <nav class="top-links" aria-label="Main"><a href="#studio">Reader</a><a href="#how-it-works">How it works</a><a href="#shortcuts-heading" data-open-settings>Keyboard shortcuts</a></nav>
+    <button class="settings-toggle" id="settings-toggle" type="button" aria-haspopup="dialog" aria-controls="settings-dialog">
+      <span aria-hidden="true">Aa</span> Display &amp; reading settings
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> IMAGE TO SPEECH · FOR EVERYONE</p>
+        <h1 id="hero-title">Snap it. <span class="gradient-text">Hear it.</span></h1>
+        <p class="hero-subtitle">Take a photo of a letter, a medicine label, a notice board or a book page. AccentVoice finds the words and reads them aloud — in English, Hindi and seven more Indian languages.</p>
+        <div class="hero-actions">
+          <button class="button button-primary button-big" type="button" data-pick="camera"><span aria-hidden="true">📷</span> Take a photo to read</button>
+          <button class="button button-ghost button-big" type="button" data-pick="file"><span aria-hidden="true">🖼</span> Open an image or PDF</button>
+        </div>
+        <ul class="hero-points">
+          <li>Works with photos, screenshots and scanned PDFs</li>
+          <li>Fixes sideways, tilted and dark images automatically</li>
+          <li>Full keyboard and screen-reader support</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="paper"><span></span><span></span><span class="short"></span><span></span><span class="short"></span></div>
+        <div class="scan-beam"></div>
+        <div class="sound-orb"><div class="sound-core">〰</div></div>
+        <div class="art-card art-card-top"><span class="tiny-wave">▣</span><span>Text found · 96% sure</span></div>
+        <div class="art-card art-card-bottom"><span class="equalizer">▮▮▮</span><span><strong>Reading aloud…</strong><small>Neerja · Indian English</small></span></div>
+      </div>
+    </section>
+
+    <section class="studio-section" id="studio" aria-labelledby="studio-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE READER</p><h2 id="studio-title">Add text, <span class="gradient-text">then listen.</span></h2></div>
+        <label class="switch"><input type="checkbox" id="auto-read" checked><span class="switch-ui" aria-hidden="true"></span><span>Read aloud automatically after scanning an image</span></label>
+      </div>
+
+      <div class="studio-grid">
+        <div class="left-col">
+          <!-- 01 IMAGE -->
+          <section class="panel" aria-labelledby="scan-title">
+            <div class="panel-heading"><span class="step-number" aria-hidden="true">01</span><div><h3 id="scan-title">Read text from an image</h3><p>Photo, screenshot, scan or PDF (up to <span id="max-mb">15</span> MB).</p></div></div>
+
+            <div class="dropzone" id="dropzone">
+              <div class="drop-idle" id="drop-idle">
+                <span class="drop-icon" aria-hidden="true">⇪</span>
+                <p class="drop-title">Drop an image here</p>
+                <p class="drop-sub">or paste one with <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
+                <div class="drop-buttons">
+                  <button class="button button-primary" type="button" data-pick="camera"><span aria-hidden="true">📷</span> Take photo</button>
+                  <button class="button button-ghost" type="button" data-pick="file"><span aria-hidden="true">🖼</span> Choose file</button>
+                </div>
+              </div>
+              <div class="drop-preview hidden" id="drop-preview">
+                <img id="preview-img" alt="">
+                <div class="preview-pdf hidden" id="preview-pdf" aria-hidden="true">PDF</div>
+                <div class="preview-info">
+                  <strong id="preview-name">image.jpg</strong>
+                  <span id="preview-size"></span>
+                  <div class="progress" id="ocr-progress" hidden><span class="spinner" aria-hidden="true"></span><span id="ocr-progress-text">Reading text…</span></div>
+                  <div class="ocr-result" id="ocr-result" hidden></div>
+                  <div class="preview-actions">
+                    <button class="button button-small" type="button" id="rescan-btn">Read again</button>
+                    <button class="button button-small button-ghost" type="button" data-pick="file">Another image</button>
+                    <button class="text-button" type="button" id="remove-image">Remove</button>
+                  </div>
+                </div>
+              </div>
+              <input type="file" id="file-input" accept="image/*,.pdf,application/pdf" hidden>
+              <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+            </div>
+
+            <div class="ocr-options">
+              <div class="field">
+                <label for="ocr-lang">Language written in the image</label>
+                <select id="ocr-lang"><option value="auto">Detect automatically</option></select>
+              </div>
+              <label class="checkbox"><input type="checkbox" id="keep-lines"> Keep original line breaks <small>(lists, receipts, poems)</small></label>
+            </div>
+          </section>
+
+          <!-- 02 TEXT -->
+          <section class="panel" aria-labelledby="text-title">
+            <div class="panel-heading"><span class="step-number" aria-hidden="true">02</span><div><h3 id="text-title">Check or type the text</h3><p>You can fix any word before listening.</p></div></div>
+            <label class="sr-only" for="text-input">Text to read aloud</label>
+            <textarea id="text-input" maxlength="12000" aria-describedby="char-count" placeholder="Text from your image appears here. You can also type or paste text.">Welcome to AccentVoice. Take a photo of any printed text, and I will read it aloud for you.</textarea>
+            <div class="editor-footer">
+              <span id="char-count" aria-live="off">0 / 12,000 characters</span>
+              <span class="editor-actions">
+                <button class="text-button" id="copy-text" type="button">Copy</button>
+                <button class="text-button" id="clear-text" type="button">Clear</button>
+              </span>
+            </div>
+          </section>
+        </div>
+
+        <!-- 03 VOICE -->
+        <aside class="panel settings-panel" aria-labelledby="voice-title">
+          <div class="panel-heading"><span class="step-number" aria-hidden="true">03</span><div><h3 id="voice-title">Choose a voice</h3><p>Pick the language of the text.</p></div></div>
+          <div class="field">
+            <label for="voice-lang">Voice language</label>
+            <select id="voice-lang"></select>
+          </div>
+          <div class="voice-list" id="voice-list" role="radiogroup" aria-labelledby="voice-title"><p class="loading-voices">Loading voices…</p></div>
+
+          <details class="delivery-controls">
+            <summary>Speed, pitch and volume</summary>
+            <div class="slider-control"><div class="slider-label"><label for="rate">Speaking speed</label><output id="rate-value" for="rate">0%</output></div><input id="rate" type="range" min="-50" max="50" step="5" value="0"><div class="range-hints" aria-hidden="true"><span>Slower</span><span>Faster</span></div></div>
+            <div class="slider-control"><div class="slider-label"><label for="pitch">Pitch</label><output id="pitch-value" for="pitch">0 Hz</output></div><input id="pitch" type="range" min="-10" max="10" step="2" value="0"><div class="range-hints" aria-hidden="true"><span>Lower</span><span>Higher</span></div></div>
+            <div class="slider-control"><div class="slider-label"><label for="volume">Volume</label><output id="volume-value" for="volume">0%</output></div><input id="volume" type="range" min="-20" max="50" step="5" value="0"><div class="range-hints" aria-hidden="true"><span>Softer</span><span>Louder</span></div></div>
+            <button id="reset-controls" class="text-button" type="button">Reset to normal</button>
+          </details>
+
+          <button id="generate-btn" class="button button-generate" type="button" aria-keyshortcuts="Control+Enter">
+            <span class="button-icon" aria-hidden="true">▶</span><span class="button-label">Read aloud</span><kbd class="kbd-hint" aria-hidden="true">Ctrl+Enter</kbd>
+          </button>
+          <button id="device-voice-btn" class="button button-ghost button-wide" type="button">
+            <span aria-hidden="true">🔈</span> <span class="device-label">Use device voice (works offline)</span>
+          </button>
+          <p class="generation-note">Online voices sound most natural. The device voice is instant and needs no internet.</p>
+        </aside>
+      </div>
+
+      <!-- OUTPUT -->
+      <section class="output-section hidden" id="output-section" aria-labelledby="output-title" tabindex="-1">
+        <div class="panel output-panel">
+          <div class="output-voice-icon" id="output-avatar" aria-hidden="true">AV</div>
+          <div class="output-meta">
+            <h3 id="output-title">Your audio</h3>
+            <span id="output-description">MP3 · Ready to play</span>
+            <audio id="audio-player" controls preload="auto"></audio>
+            <div class="speed-row" role="group" aria-label="Playback speed">
+              <span>Playback speed</span>
+              <button type="button" class="speed-chip" data-speed="0.75">0.75×</button>
+              <button type="button" class="speed-chip active" data-speed="1" aria-pressed="true">1×</button>
+              <button type="button" class="speed-chip" data-speed="1.25">1.25×</button>
+              <button type="button" class="speed-chip" data-speed="1.5">1.5×</button>
+            </div>
+          </div>
+          <a class="button button-primary download-button" id="download-btn" download="accentvoice.mp3">Download MP3 <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2 id="how-title">From picture to <span class="gradient-text">voice.</span></h2>
+      <ol class="how-grid">
+        <li><span class="how-icon" aria-hidden="true">01</span><h3>Take or choose a picture</h3><p>Use your camera, drop a file, or paste a screenshot. PDFs work too.</p></li>
+        <li><span class="how-icon" aria-hidden="true">02</span><h3>We find the words</h3><p>The image is straightened, cleaned and read. You can correct anything.</p></li>
+        <li><span class="how-icon" aria-hidden="true">03</span><h3>Listen or download</h3><p>Hear it in a natural voice, change the speed, or save the MP3.</p></li>
+      </ol>
+      <p class="tips"><strong>Tips for best results:</strong> good light, hold the phone flat above the page, and let the text fill most of the photo.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AccentVoice · Text recognition by EasyOCR · Voices by Microsoft Edge TTS (needs internet).</span>
+    <span>Images are processed on this server and not stored.</span>
+  </footer>
+</div>
+
+<!-- Settings dialog -->
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form method="dialog" class="settings-form">
+    <div class="dialog-head"><h2 id="settings-title">Display &amp; reading settings</h2><button class="icon-button" value="close" aria-label="Close settings">✕</button></div>
+    <fieldset>
+      <legend>Text size</legend>
+      <div class="seg">
+        <label><input type="radio" name="textsize" value="normal" checked> Normal</label>
+        <label><input type="radio" name="textsize" value="large"> Large</label>
+        <label><input type="radio" name="textsize" value="xlarge"> Extra large</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Appearance</legend>
+      <label class="checkbox"><input type="checkbox" id="pref-contrast"> High contrast colours</label>
+      <label class="checkbox"><input type="checkbox" id="pref-readable"> Easy-reading text (wider spacing, helps with dyslexia)</label>
+      <label class="checkbox"><input type="checkbox" id="pref-motion"> Reduce motion and animations</label>
+    </fieldset>
+    <fieldset>
+      <legend>Reading</legend>
+      <label class="checkbox"><input type="checkbox" id="pref-announce"> Speak short status messages ("Text found", "Playing") with the device voice</label>
+    </fieldset>
+    <h3 id="shortcuts-heading">Keyboard shortcuts</h3>
+    <dl class="shortcuts">
+      <div><dt><kbd>Alt</kbd> + <kbd>O</kbd></dt><dd>Open an image or PDF</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>V</kbd></dt><dd>Paste an image to read it</dd></div>
+      <div><dt><kbd>Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>Read the text aloud</dd></div>
+      <div><dt><kbd>Alt</kbd> + <kbd>P</kbd></dt><dd>Play or pause</dd></div>
+      <div><dt><kbd>Alt</kbd> + <kbd>S</kbd></dt><dd>Stop all speech</dd></div>
+      <div><dt><kbd>Alt</kbd> + <kbd>T</kbd></dt><dd>Jump to the text box</dd></div>
+    </dl>
+    <button class="button button-primary" value="close">Done</button>
+  </form>
+</dialog>
+
+<div class="sr-only" id="sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="sr-only" id="sr-alert" role="alert" aria-live="assertive" aria-atomic="true"></div>
+<div class="toast" id="toast" aria-hidden="true"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

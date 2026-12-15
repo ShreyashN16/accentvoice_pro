@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: accentvoice
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
